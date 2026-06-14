@@ -26,7 +26,7 @@ $(document).ready(function() {
         let correoUsuario = $('#email').val();
         let contrasenaUsuario = $('#password').val();
 
-        if (correoUsuario === "usuario@alke.com" && contrasenaUsuario === "123") {
+        if (correoUsuario === "usuario@alke.com" && contrasenaUsuario === "123456") {
             window.location.href = "menu.html"; 
         } else {
             alert("Datos incorrectos. Prueba con: usuario@alke.com y 123456");
@@ -115,4 +115,12 @@ $(document).ready(function() {
         // Paso E: Avisar al usuario y mandarlo al menú
         alert("💸 ¡Transferencia Exitosa! Has enviado $" + montoAEnviar.toLocaleString('es-CL') + " a " + contacto);
         window.location.href = "menu.html";
+    });
+    // 6. EXTRA DE UX: Seleccionar contacto de la lista
+    $('.list-group-item .badge').on('click', function() {
+        // Obtenemos el texto del contacto limpiando el texto del botón
+        let nombreContacto = $(this).parent().text().replace('Seleccionar', '').trim();
+        
+        // Lo pegamos en la caja de búsqueda
+        $('#contactSearch').val(nombreContacto);
     });

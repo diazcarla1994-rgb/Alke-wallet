@@ -1,0 +1,149 @@
+/* --- ESTILOS NEUMÓRFICOS OSCUROS PARA ALKE WALLET --- */
+
+/* 1. EL FONDO: Usamos un azul/negro muy oscuro y profundo, como en la imagen */
+body {
+    background-color: #121421;
+    color: #ffffff; /* Texto blanco por defecto para que contraste */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 2. LAS TARJETAS (CARDS): Aquí está la magia del diseño */
+.card {
+    /* Color de tarjeta ligeramente más claro que el fondo */
+    background-color: #1b1e2e;
+    border: none; /* Quitamos el borde por defecto de Bootstrap */
+    border-radius: 20px; /* Bordes muy redondeados, como en la imagen */
+    padding: 20px;
+    
+    /* LA CLAVE: Doble sombra neumórfica (una clara y una oscura)
+       Esto crea el efecto de que la tarjeta "flota" o está "prensada" */
+    box-shadow: 6px 6px 12px #121421, 
+               -2px -2px 10px rgba(255, 255, 255, 0.03);
+    
+    transition: all 0.3s ease; /* Para que cualquier efecto sea suave */
+}
+
+/* Efecto hover: Cuando pasamos el mouse, la tarjeta flota más */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 10px 10px 20px #0a0b12, 
+               -4px -4px 15px rgba(255, 255, 255, 0.05);
+}
+
+/* 3. LOS TÍTULOS: Usamos el verde neón de la imagen */
+h1, h2, h3, h4, .text-secondary {
+    color: #00e676 !important; /* Verde Neón vibrante */
+    font-weight: 700;
+}
+
+/* 4. EL SALDO PRINCIPAL (menu.html): Azul cian neón */
+#userBalance {
+    color: #00e5ff; /* Cian Neón */
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5); /* Efecto de brillo neón */
+}
+
+/* 5. LOS BOTONES PRINCIPALES: Púrpura neón vibrante, como la tarjeta de crédito de la imagen */
+.btn-primary {
+    background-color: #651fff; /* Púrpura intenso */
+    border: none;
+    border-radius: 15px;
+    padding: 12px 24px;
+    font-weight: 600;
+    
+    /* Sombra de brillo neón */
+    box-shadow: 0 4px 15px rgba(101, 31, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #7c4dff; /* Púrpura más claro al hover */
+    transform: scale(1.03); /* Se agranda un poquito */
+    box-shadow: 0 6px 20px rgba(101, 31, 255, 0.6);
+}
+
+/* 6. BOTÓN DE DEPÓSITO: Verde Neón */
+.btn-success {
+    background-color: #00e676;
+    border: none;
+    color: #121421; /* Texto oscuro para contraste */
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+}
+.btn-success:hover {
+    background-color: #66ffa6;
+    color: #121421;
+}
+
+/* 7. LA BARRA DE NAVEGACIÓN: Fondo ultra oscuro y sombra sutil */
+.navbar {
+    background-color: #0a0b12 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 8. LOS INPUTS (Cajas de texto): Neumórficos y oscuros */
+.form-control {
+    background-color: #1b1e2e;
+    border: 2px solid #2a2e45;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.form-control:focus {
+    background-color: #121421;
+    color: #ffffff;
+    border-color: #00e5ff; /* Borde Cian al hacer clic */
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+/* 9. LAS TABLAS (Historial): Estilo oscuro y limpio */
+.table {
+    color: #ffffff;
+}
+.table-dark {
+    background-color: #0a0b12;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 229, 255, 0.05) !important; /* Brillo cian suave al hover de fila */
+}
+/* --- ARREGLOS DE CONTRASTE Y UNIFICACIÓN --- */
+
+/* 1. Iluminar las etiquetas de los formularios (como "Monto a depositar", "Buscar contacto", etc.) */
+.form-label {
+    color: #ffffff !important; /* Forzamos a que sean blancas para que no se pierdan */
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* 2. Iluminar los textos de ayuda o placeholders dentro de los inputs */
+.form-control::placeholder {
+    color: #a0a5c0 !important; /* Un gris claro para que sea legible pero sutil */
+}
+
+/* 3. UNIFICACIÓN DE BOTONES DEL MENÚ:
+   Hacemos que los tres botones (primary, secondary y outline) tengan el mismo diseño morado premium */
+.d-grid .btn-primary, 
+.d-grid .btn-secondary, 
+.d-grid .btn-outline-primary {
+    background-color: #651fff !important; /* Púrpura intenso uniforme */
+    color: #ffffff !important;            /* Texto blanco obligatorio */
+    border: none !important;              /* Sin bordes raros */
+    border-radius: 15px !important;
+    padding: 15px 20px !important;        /* Más alto para que se vea premium */
+    font-weight: 600 !important;
+    text-transform: uppercase;            /* Todo en mayúsculas como en las apps modernas */
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(101, 31, 255, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Efecto hover unificado para los tres botones */
+.d-grid .btn-primary:hover, 
+.d-grid .btn-secondary:hover, 
+.d-grid .btn-outline-primary:hover {
+    background-color: #7c4dff !important; /* Púrpura más brillante al pasar el mouse */
+    transform: translateY(-2px) !important; /* Flotan un poquito */
+    box-shadow: 0 6px 20px rgba(101, 31, 255, 0.5) !important;
+}
