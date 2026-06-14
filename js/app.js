@@ -86,3 +86,33 @@ $(document).ready(function() {
     });
 
 }); // <-- ESTE ES EL CIERRE FINAL DEL ARCHIVO. ¡Todo debe ir antes de esto!
+// 5. LÓGICA DE TRANSFERENCIA (sendmoney.html)
+    $('#transferForm').on('submit', function(event) {
+        event.preventDefault(); // Evitamos que la página se recargue
+
+        let contacto = $('#contactSearch').val();
+        let montoAEnviar = parseFloat($('#transferAmount').val());
+        let saldoActual = parseFloat(localStorage.getItem('wallet_balance'));
+
+        // Validación A: Que el monto sea válido
+        if (isNaN(montoAEnviar) || montoAEnviar <= 0) {
+            alert("Por favor, ingresa un monto válido mayor a 0.");
+            return;
+        }
+
+        // Validación B: ¡Seguridad bancaria! No podemos enviar dinero que no tenemos
+        if (montoAEnviar > saldoActual) {
+            alert("❌ Saldo insuficiente. Tu saldo actual es de: $" + saldoActual.toLocaleString('es-CL'));
+            return; // Detiene el código aquí para que no transfiera
+        }
+
+        // Paso C: Restar el dinero del saldo
+        let nuevoSaldo = saldoActual - montoAEnviar;
+
+        // Paso D: Guardar el nuevo saldo en la memoria
+        localStorage.setItem('wallet_balance', nuevoSaldo);
+
+        // Paso E: Avisar al usuario y mandarlo al menú
+        alert("💸 ¡Transferencia Exitosa! Has enviado $" + montoAEnviar.toLocaleString('es-CL') + " a " + contacto);
+        window.location.href = "menu.html";
+    });
