@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet - Historial de Transacciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="menu.html">← Volver al Menú</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="card p-4 shadow">
+            <h3 class="mb-4 text-secondary text-center">Historial de Transacciones</h3>
+            
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo / Descripción</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <tr>
+    <td>14/06/2026</td>
+    <td>
+        <i class="bi bi-arrow-down-left-circle-fill text-success me-2"></i>
+        Depósito por Caja
+    </td>
+    <td class="text-success fw-bold">+$50.000</td>
+    <td><span class="badge bg-success">Completado</span></td>
+</tr>
+
+<tr>
+    <td>13/06/2026</td>
+    <td>
+        <i class="bi bi-arrow-up-right-circle-fill text-danger me-2"></i>
+        Transferencia a Dominga Ramos
+    </td>
+    <td class="text-danger fw-bold">-$25.000</td>
+    <td><span class="badge bg-success">Completado</span></td>
+</tr>
+                        
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
